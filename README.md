@@ -2,7 +2,7 @@
 
 An interactive go/no-go scorecard for product launches, based on Amazon's Working Backwards (PR/FAQ) method.
 
-**Live version:** https://cloudscale-resources.netlify.app/gtm-tool/
+**Live version:** https://davidwlucky.github.io/gtm-launch-readiness-tool/
 
 **Background article:** [Why the Best GTM Teams Write the Press Release First](https://cloudscale-gtm-launch-blog.netlify.app/)
 
@@ -36,7 +36,7 @@ A toggle switches between a full launch (80 tasks) and an MVP launch (84 tasks).
 
 ## Use it
 
-Download this repository and open `index.html` in a browser. There is nothing to install.
+Open the [live version](https://davidwlucky.github.io/gtm-launch-readiness-tool/), or download this repository and open `index.html` in a browser. There is nothing to install.
 
 Your progress is saved in your browser, so it survives a refresh. It isn't shared with other people or devices, and **Reset** clears it.
 
