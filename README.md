@@ -42,7 +42,6 @@ A blank spreadsheet version, with owners, due dates and a decision log, is in [`
 
 ## Known issues
 
-- The introduction says MVP launches defer tasks, but MVP mode adds four and removes none.
 - Progress is lost when the page is refreshed.
 
 ## How it was built
