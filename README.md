@@ -57,3 +57,7 @@ The method draws on Amazon's Working Backwards process, AWS Prescriptive Guidanc
 ## Author
 
 David W. Lucky, [CloudScale Advisory](https://cloudscaleadvisory.com/) · [LinkedIn](https://www.linkedin.com/in/davidlucky/)
+
+## License
+
+[MIT](LICENSE)
