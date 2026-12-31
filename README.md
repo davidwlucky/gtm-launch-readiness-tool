@@ -52,7 +52,14 @@ I designed the framework, phases and gates from my experience launching cloud, s
 
 ## Sources
 
-The method draws on Amazon's Working Backwards process, AWS Prescriptive Guidance, and launch material from Gartner and Product School. This project is not affiliated with or endorsed by any of them.
+The method draws on:
+
+- Amazon's Working Backwards process
+- AWS Prescriptive Guidance
+- Launch material from Gartner and Product School
+- Anonymized product launches using agile methodology, and Minimum Viable Product (MVP) launches, in the cloud and SaaS domains
+
+This project is not affiliated with or endorsed by Amazon, AWS, Gartner or Product School.
 
 ## Author
 
