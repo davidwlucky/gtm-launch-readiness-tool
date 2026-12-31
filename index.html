@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTM Launch Readiness Tool — CloudScale Advisory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1B2A;--cloud:#2563EB;--cloud-light:#EFF6FF;--cloud-mid:#BFDBFE;--amber:#F59E0B;--green:#10B981;--red:#EF4444;--orange:#E8651A;--gray-50:#F8FAFC;--gray-100:#F1F5F9;--gray-200:#E2E8F0;--gray-400:#94A3B8;--gray-600:#475569;--gray-800:#1E293B;--white:#FFFFFF;--radius:8px;--radius-lg:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.6;font-size:15px}
+nav{background:var(--navy);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:var(--white)}.nav-logo span{color:var(--cloud)}
+.nav-links{display:flex;gap:1.5rem}.nav-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:13px}
+.nav-links a:hover{color:var(--white)}.nav-cta{background:var(--cloud);color:var(--white);padding:7px 16px;border-radius:var(--radius);font-size:13px;font-weight:500;text-decoration:none}
+.hero{background:var(--navy);padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(37,99,235,.18) 0%,transparent 70%);pointer-events:none}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(232,101,26,.15);border:1px solid rgba(232,101,26,.4);border-radius:20px;padding:5px 14px;font-size:12px;color:#FDBA74;font-weight:500;margin-bottom:1.5rem;letter-spacing:.04em}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;color:var(--white);line-height:1.15;margin-bottom:1.25rem;max-width:800px;margin-left:auto;margin-right:auto}
+.hero h1 em{font-style:normal;color:var(--cloud)}
+.hero-sub{font-size:17px;color:rgba(255,255,255,.65);max-width:600px;margin:0 auto 2rem;line-height:1.65}
+.method-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.pill{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:500;border:1px solid}
+.pill-amazon{background:rgba(232,101,26,.15);color:#FDBA74;border-color:rgba(232,101,26,.3)}
+.pill-aws{background:rgba(37,99,235,.15);color:var(--cloud-mid);border-color:rgba(37,99,235,.3)}
+.pill-mvp{background:rgba(16,185,129,.12);color:#6EE7B7;border-color:rgba(16,185,129,.25)}
+.pill-gartner{background:rgba(148,163,184,.12);color:#CBD5E1;border-color:rgba(148,163,184,.25)}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--cloud);color:var(--white);padding:12px 28px;border-radius:var(--radius);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;border:none;font-family:'Inter',sans-serif}
+.btn-outline{background:transparent;color:var(--white);padding:12px 28px;border-radius:var(--radius);font-size:14px;font-weight:500;text-decoration:none;border:1px solid rgba(255,255,255,.3);cursor:pointer;font-family:'Inter',sans-serif}
+/* METHODOLOGY BANNER */
+.method-banner{background:var(--white);border-bottom:1px solid var(--gray-200);padding:1.25rem 2rem}
+.method-inner{max-width:1000px;margin:0 auto;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.method-label{font-size:11px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.method-items{display:flex;gap:1.5rem;flex-wrap:wrap}
+.method-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray-600)}
+.method-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+/* TOOL */
+.tool-section{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem}
+.section-label{font-size:12px;font-weight:600;color:var(--cloud);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem}
+.section-title{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:700;color:var(--navy);margin-bottom:.75rem}
+.section-sub{color:var(--gray-600);max-width:600px;margin-bottom:2rem;font-size:14px}
+.toggle-row{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius);padding:.75rem 1rem}
+.toggle-label{font-size:13px;font-weight:500;color:var(--navy);flex:1}
+.toggle-group{display:flex;gap:6px}
+.toggle-btn{font-size:12px;padding:5px 14px;border-radius:var(--radius);border:1px solid var(--gray-200);background:var(--white);color:var(--gray-600);cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;transition:all .15s}
+.toggle-btn.active{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.tool-shell{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.tool-topbar{background:var(--navy);padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.tool-topbar-title{font-family:'Syne',sans-serif;font-weight:600;color:var(--white);font-size:15px}
+.tool-topbar-sub{font-size:12px;color:rgba(255,255,255,.6);margin-top:2px}
+.tool-body{padding:1.5rem}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:1.25rem}
+.score-card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius);padding:.875rem;text-align:center}
+.sc-label{font-size:11px;color:var(--gray-600);font-weight:500;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.sc-val{font-size:24px;font-weight:600;color:var(--navy)}
+.sc-sub{font-size:11px;color:var(--gray-400);margin-top:2px}
+.verdict{display:flex;align-items:center;gap:12px;padding:.875rem 1.25rem;border-radius:var(--radius);border-left:4px solid;margin-bottom:1.25rem;font-size:13px}
+.verdict.go{background:#ECFDF5;border-color:var(--green);color:#065F46}
+.verdict.caution{background:#FFFBEB;border-color:var(--amber);color:#92400E}
+.verdict.nogo{background:#FEF2F2;border-color:var(--red);color:#991B1B}
+.verdict-icon{font-size:20px;flex-shrink:0}.verdict-title{font-weight:600;font-size:14px}.verdict-sub{margin-top:1px;opacity:.85}
+.phase-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem}
+.phase-btn{font-size:12px;padding:6px 13px;border-radius:var(--radius);border:1px solid var(--gray-200);background:var(--white);color:var(--gray-600);cursor:pointer;font-weight:500;transition:all .15s;font-family:'Inter',sans-serif}
+.phase-btn:hover{background:var(--gray-100)}.phase-btn.active{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.phase-panel{border:1px solid var(--gray-200);border-radius:var(--radius);overflow:hidden;margin-bottom:.75rem}
+.phase-header{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;cursor:pointer;user-select:none;background:var(--white)}
+.phase-header:hover{background:var(--gray-50)}
+.phase-header-left{display:flex;align-items:center;gap:8px}
+.phase-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.phase-name{font-size:13px;font-weight:600;color:var(--navy)}
+.phase-meta{font-size:11px;color:var(--gray-400)}
+.phase-tag{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:500}
+.phase-tag-wb{background:#FEF3C7;color:#92400E}
+.phase-tag-aws{background:var(--cloud-light);color:#1E40AF}
+.phase-tag-mvp{background:#ECFDF5;color:#065F46}
+.phase-pct{font-size:13px;font-weight:600}
+.prog-wrap{height:3px;background:var(--gray-100);margin:0 1rem .75rem}
+.prog-fill{height:100%;transition:width .35s}
+.task-list{border-top:1px solid var(--gray-100)}
+.task-row{display:grid;grid-template-columns:1fr 150px 90px;gap:12px;align-items:start;padding:.6rem 1rem;border-bottom:1px solid var(--gray-100)}
+.task-row:last-child{border-bottom:none}
+.task-row:nth-child(even){background:var(--gray-50)}
+.task-row.hidden{display:none}
+.task-label{font-size:13px;color:var(--gray-800);line-height:1.4}
+.task-cat{font-size:11px;color:var(--gray-400);margin-top:1px}
+.gate-badge{display:inline-block;font-size:10px;padding:1px 7px;border-radius:4px;background:#FEF2F2;color:#991B1B;font-weight:500;margin-top:3px}
+.wb-badge{display:inline-block;font-size:10px;padding:1px 7px;border-radius:4px;background:#FEF3C7;color:#92400E;font-weight:500;margin-top:3px;margin-left:4px}
+.mvp-badge{display:inline-block;font-size:10px;padding:1px 7px;border-radius:4px;background:#ECFDF5;color:#065F46;font-weight:500;margin-top:3px;margin-left:4px}
+select.status-sel{font-size:12px;padding:5px 7px;border-radius:var(--radius);border:1px solid var(--gray-200);background:var(--white);color:var(--gray-800);width:100%;cursor:pointer;font-family:'Inter',sans-serif}
+.task-st{font-size:11px;font-weight:500;padding-top:4px}
+.bar-chart-wrap{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:.75rem}
+.chart-title{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:1rem}
+.bar-row{display:grid;grid-template-columns:140px 1fr 40px;gap:10px;align-items:center;margin-bottom:10px}
+.bar-label{font-size:12px;color:var(--gray-600);text-align:right}
+.bar-track{height:12px;background:var(--gray-100);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;transition:width .4s}
+.bar-pct{font-size:12px;font-weight:600;color:var(--gray-800);text-align:right}
+.risk-wrap{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:.75rem}
+.risk-title{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:.75rem;display:flex;align-items:center;gap:6px}
+.risk-item{display:flex;align-items:flex-start;gap:8px;padding:.45rem 0;border-bottom:1px solid var(--gray-100);font-size:12px}
+.risk-item:last-child{border-bottom:none}
+.rbadge{font-size:10px;padding:2px 8px;border-radius:4px;flex-shrink:0;font-weight:500;margin-top:1px}
+.rbadge.high{background:#FEF2F2;color:#991B1B}.rbadge.med{background:#FFFBEB;color:#92400E}
+.risk-text{color:var(--gray-800);line-height:1.4}.risk-phase{color:var(--gray-400);font-size:11px}
+.how-section{background:var(--white);border-top:1px solid var(--gray-200);padding:4rem 2rem}
+.how-inner{max-width:900px;margin:0 auto}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.25rem;margin-top:2rem}
+.step-card{padding:1.25rem;border:1px solid var(--gray-200);border-radius:var(--radius-lg);position:relative}
+.step-num{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:700;color:var(--cloud-mid);margin-bottom:.5rem}
+.step-title{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:.35rem}
+.step-body{font-size:13px;color:var(--gray-600);line-height:1.55}
+.step-tag{position:absolute;top:1rem;right:1rem;font-size:10px;padding:2px 8px;border-radius:4px;font-weight:500}
+.cta-strip{background:var(--navy);padding:4rem 2rem;text-align:center}
+.cta-strip h2{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:700;color:var(--white);margin-bottom:.75rem}
+.cta-strip p{color:rgba(255,255,255,.65);max-width:480px;margin:0 auto 2rem;font-size:15px}
+footer{background:var(--gray-800);padding:1.75rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ft-logo{font-family:'Syne',sans-serif;font-weight:700;color:var(--white);font-size:14px}
+.ft-logo span{color:var(--cloud)}
+footer p{font-size:12px;color:var(--gray-400)}
+footer a{color:var(--cloud);text-decoration:none;font-size:12px}
+@media(max-width:640px){.task-row{grid-template-columns:1fr 120px}.task-st{display:none}.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Cloud<span>Scale</span> Advisory</div>
+  <div class="nav-links">
+    <a href="https://cloudscaleadvisory.com">Home</a>
+    <a href="https://cloudscaleadvisory.com/services">Services</a>
+    <a href="https://cloudscaleadvisory.com/blog">Blog</a>
+    <a href="https://cloudscaleadvisory.com/contact">Contact</a>
+  </div>
+  <a href="https://cloudscaleadvisory.com/contact" class="nav-cta">Work with us</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">&#9670; Start With the Customer &nbsp;·&nbsp; Work Backwards to Launch</div>
+  <h1>The GTM Launch Readiness Tool<br><em>built on Amazon's Working Backwards method</em></h1>
+  <p class="hero-sub">Write the press release first. Define success before you build. Then execute with a go/no-go signal that keeps every team on track across all 7 phases.</p>
+  <div class="method-pills">
+    <span class="pill pill-amazon">&#9670; Amazon Working Backwards</span>
+    <span class="pill pill-aws">&#9670; AWS Product Strategy</span>
+    <span class="pill pill-mvp">&#9670; MVP Framework</span>
+    <span class="pill pill-gartner">&#9670; Gartner GTM</span>
+  </div>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">Try the tool free</button>
+    <a href="https://cloudscaleadvisory.com/contact" class="btn-outline">Talk to an advisor</a>
+  </div>
+</section>
+
+<div class="method-banner">
+  <div class="method-inner">
+    <span class="method-label">Built from</span>
+    <div class="method-items">
+      <span class="method-item"><span class="method-dot" style="background:#C9A84C"></span>15+ years of product launch experience in tech</span>
+      <span class="method-item"><span class="method-dot" style="background:#E8651A"></span>Amazon PR/FAQ Process</span>
+      <span class="method-item"><span class="method-dot" style="background:#2563EB"></span>AWS Prescriptive Guidance</span>
+      <span class="method-item"><span class="method-dot" style="background:#10B981"></span>MVP Development Framework</span>
+      <span class="method-item"><span class="method-dot" style="background:#94A3B8"></span>Gartner Launch Checklist</span>
+      <span class="method-item"><span class="method-dot" style="background:#534AB7"></span>Product School</span>
+    </div>
+  </div>
+</div>
+
+<section class="how-section">
+  <div class="how-inner">
+    <div class="section-label">How it works</div>
+    <div class="section-title">Start with the customer. Work backwards to launch.</div>
+    <p class="section-sub" style="color:var(--gray-600)">This tool draws on 15+ years of hands-on product launch experience across cloud, security, MSP, and SaaS — combined with Amazon's Working Backwards process, AWS product strategy guidance, MVP development principles, and enterprise GTM best practices. The result is a single readiness framework built around 6 core principles, applied across the tool's 7 phases.</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-tag phase-tag-wb">Amazon</span>
+        <div class="step-num">1</div>
+        <div class="step-title">Write the press release first</div>
+        <div class="step-body">Before any planning, write the PR/FAQ. The press release forces customer-first thinking and becomes the source of truth for all downstream messaging.</div>
+      </div>
+      <div class="step-card">
+        <span class="step-tag phase-tag-aws">AWS</span>
+        <div class="step-num">2</div>
+        <div class="step-title">Define vision, metrics & business case</div>
+        <div class="step-body">Start with why. Build your OKR-based vision statement, define 3+ measurable success metrics, then develop the business case — in that order.</div>
+      </div>
+      <div class="step-card">
+        <span class="step-tag phase-tag-mvp">MVP</span>
+        <div class="step-num">3</div>
+        <div class="step-title">Decide: MVP or full launch</div>
+        <div class="step-body">Set the launch type before scoping anything else. MVP launches compress and defer GTM tasks to get to user feedback faster. Full launches require the complete motion.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-title">Execute with gate-item accountability</div>
+        <div class="step-body">14 gate items across all 7 phases block the go signal if incomplete — regardless of overall score. No hiding a missed legal sign-off behind a high percentage.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <div class="step-title">Get a real-time go/no-go verdict</div>
+        <div class="step-body">Green (≥90%, no blockers), amber (65–89%), or red (gate blocked or &lt;65%). Updates live as your team marks tasks complete.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">6</div>
+        <div class="step-title">Close the loop post-launch</div>
+        <div class="step-body">Phase 6 includes a PR/FAQ accuracy review — did customers respond the way you predicted? Working Backwards is continuous, not a one-time exercise.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tool-section" id="tool">
+  <div class="section-label">Interactive GTM Readiness Tool</div>
+  <div class="section-title">Your launch command center</div>
+  <p class="section-sub">Mark tasks across all 7 phases. The tool scores your readiness, flags gate blockers, and gives you a clear go/no-go signal. Start at Phase 0 — before planning anything else.</p>
+
+  <div class="toggle-row">
+    <div>
+      <div class="toggle-label">Launch type</div>
+      <div style="font-size:12px;color:var(--gray-400);margin-top:2px">Affects which tasks are shown in GTM, Sales & Launch Day phases</div>
+    </div>
+    <div class="toggle-group">
+      <button class="toggle-btn active" id="btn-full" onclick="setLaunchType('full')">Full product launch</button>
+      <button class="toggle-btn" id="btn-mvp" onclick="setLaunchType('mvp')">MVP launch</button>
+    </div>
+  </div>
+
+  <div class="tool-shell">
+    <div class="tool-topbar">
+      <div>
+        <div class="tool-topbar-title">GTM Launch Readiness Tool &mdash; CloudScale Advisory</div>
+        <div class="tool-topbar-sub">Amazon Working Backwards &middot; AWS Product Strategy &middot; MVP Framework &middot; 7-phase go/no-go signal</div>
+      </div>
+      <button onclick="resetAll()" style="font-size:12px;padding:6px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.7);cursor:pointer;font-family:'Inter',sans-serif">&#8635; Reset</button>
+    </div>
+    <div class="tool-body">
+      <div class="score-grid" id="scoreGrid"></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="phase-nav" id="phaseNav"></div>
+      <div id="mainContent"></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <h2>Ready to sharpen your GTM execution?</h2>
+  <p>CloudScale Advisory helps cloud and AI companies translate complex products into clear market value — starting with the right questions before a single slide is built.</p>
+  <a href="https://cloudscaleadvisory.com/contact" class="btn-primary">Book a strategy call</a>
+</section>
+
+<footer>
+  <div class="ft-logo">Cloud<span>Scale</span> Advisory</div>
+  <p>&copy; 2026 CloudScale Advisory. Strategic GTM for Cloud &amp; AI.</p>
+  <a href="https://cloudscaleadvisory.com">cloudscaleadvisory.com</a>
+</footer>
+
+<script>
+const PHASES=[
+  {id:'p0',name:'Working Backwards',short:'P0',color:'#E8651A',tag:'wb',tagLabel:'Amazon + AWS',
+   tasks:[
+    {l:'Write the press release (before anything else)',c:'PR/FAQ',w:3,g:true,wb:true,mvpOnly:false},
+    {l:'Problem-first check: customer problem identified before the solution — not reverse-engineered to justify a chosen technology',c:'PR/FAQ',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'External FAQ completed — customer & press questions answered',c:'PR/FAQ',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'Internal FAQ completed — finance, legal, ops, engineering risks addressed',c:'PR/FAQ',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'Assumptions ledger: tag each PR/FAQ claim (pricing, customer quote, benefit) as Validated or Assumed',c:'PR/FAQ',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'PR/FAQ iterated & reviewed (1–2 cycles for MVP, 3–5 for full launch)',c:'PR/FAQ',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'PR/FAQ approved by executive sponsor — locks the problem & vision, gate to Phase 1',c:'PR/FAQ',w:3,g:true,wb:true,mvpOnly:false},
+    {l:'Product vision statement (OKR framework)',c:'AWS Vision',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'User personas & customer journey maps completed',c:'AWS Vision',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'3+ measurable success metrics defined (linked to business outcomes)',c:'AWS Vision',w:2,g:true,wb:false,mvpOnly:false},
+    {l:'Business case developed from success metrics',c:'AWS Vision',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Launch type decided: MVP or full product',c:'MVP Gate',w:2,g:true,wb:false,mvpOnly:false},
+    {l:'Feature backlog prioritized by value drivers',c:'MVP Gate',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'MVP success criteria defined (what does "validated" mean?)',c:'MVP Gate',w:2,g:false,wb:false,mvpOnly:true},
+    {l:'Product discovery & market research complete',c:'MVP Gate',w:2,g:false,wb:false,mvpOnly:false},
+  ]},
+  {id:'p1',name:'Pre-Launch Planning',short:'P1',color:'#7F77DD',tag:'',tagLabel:'',
+   tasks:[
+    {l:'Decision scope & decision-maker defined',c:'Framework',w:1,g:false,wb:false,mvpOnly:false},
+    {l:'Final decisions committed & communicated',c:'Framework',w:1,g:false,wb:false,mvpOnly:false},
+    {l:'Feature definition & USPs — aligned to PR/FAQ',c:'Product',w:2,g:true,wb:true,mvpOnly:false},
+    {l:'Positioning statement approved (must match PR/FAQ)',c:'Positioning',w:2,g:true,wb:true,mvpOnly:false},
+    {l:'Messaging house completed (derived from PR/FAQ language)',c:'Messaging',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'JTBD customer interviews validate PR/FAQ problem paragraph',c:'Research',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'Pricing & packaging finalized',c:'Commercial',w:3,g:true,wb:false,mvpOnly:false},
+    {l:'Channel strategy confirmed',c:'Commercial',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Contract templates & legal sign-off',c:'Legal',w:3,g:true,wb:false,mvpOnly:false},
+    {l:'Ordering & billing system validated',c:'Commercial',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Partner briefing plan (using PR/FAQ language)',c:'Partners',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'Analyst briefings scheduled',c:'Partners',w:1,g:false,wb:false,mvpOnly:false},
+  ]},
+  {id:'p2',name:'Systems & Operations',short:'P2',color:'#1D9E75',tag:'',tagLabel:'',
+   tasks:[
+    {l:'Feature completeness & code freeze confirmed',c:'Engineering',w:3,g:true,wb:false,mvpOnly:false},
+    {l:'End-to-end QA testing signed off',c:'QA',w:3,g:true,wb:false,mvpOnly:false},
+    {l:'Performance & stress testing complete',c:'QA',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'UX/UI review — onboarding matches PR/FAQ "get started" promise',c:'Design',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'Infrastructure & server capacity confirmed',c:'Systems',w:3,g:true,wb:false,mvpOnly:false},
+    {l:'Billing & pricing system validated',c:'Systems',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'CRM / Salesforce configured',c:'Systems',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Analytics tracking Phase 0 success metrics / KRs',c:'Data',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Rollback plan documented & tested',c:'Systems',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Security & compliance sign-off',c:'Legal',w:3,g:true,wb:false,mvpOnly:false},
+  ]},
+  {id:'p3',name:'GTM Execution',short:'P3',color:'#2563EB',tag:'',tagLabel:'',
+   tasks:[
+    {l:'Launch objectives traced to Phase 0 success metrics',c:'Planning',w:2,g:true,wb:false,mvpOnly:false},
+    {l:'Master launch timeline approved',c:'Planning',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Launch budget approved',c:'Planning',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Risk register built from Phase 0 internal FAQ risks',c:'Planning',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'Content strategy built from PR/FAQ language',c:'Content',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'Website & landing pages live (PR/FAQ messaging)',c:'Content',w:2,g:true,wb:true,mvpOnly:false},
+    {l:'External FAQ published on website (from Phase 0)',c:'Content',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'Press release finalized from Phase 0 PR draft',c:'PR',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'Media & influencer outreach plan activated',c:'PR',w:1,g:false,wb:false,mvpOnly:false},
+    {l:'Advertising plan & budget approved',c:'Advertising',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Launch event / webinar planned around PR/FAQ narrative',c:'Events',w:1,g:false,wb:true,mvpOnly:false},
+    {l:'Distribution channels confirmed ready',c:'Channel',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Marketing KPI tracking configured (linked to Phase 0 KRs)',c:'Analytics',w:2,g:false,wb:false,mvpOnly:false},
+  ]},
+  {id:'p4',name:'Sales & Support',short:'P4',color:'#D85A30',tag:'',tagLabel:'',
+   tasks:[
+    {l:'Sales playbook grounded in PR/FAQ customer story',c:'Sales',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'Sales team trained — can tell the PR/FAQ story',c:'Sales',w:3,g:true,wb:true,mvpOnly:false},
+    {l:'Internal FAQ distributed to sales as objection-handling guide',c:'Sales',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'Sales enablement materials message-checked vs. PR/FAQ',c:'Sales',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'Support model & SLAs defined',c:'Support',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Customer service team trained (using external FAQ)',c:'Support',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'Customer onboarding matches PR/FAQ "get started" section',c:'Support',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'MVP feedback loop defined: who collects, who reviews, how it feeds backlog',c:'Support',w:2,g:false,wb:false,mvpOnly:true},
+    {l:'Internal launch briefing sent using PR/FAQ as anchor',c:'Alignment',w:2,g:true,wb:true,mvpOnly:false},
+  ]},
+  {id:'p5',name:'Launch Day',short:'P5',color:'#BA7517',tag:'',tagLabel:'',
+   tasks:[
+    {l:'Final QA sign-off confirmed',c:'Gate Check',w:3,g:true,wb:false,mvpOnly:false},
+    {l:'Security & compliance final confirmed',c:'Gate Check',w:3,g:true,wb:false,mvpOnly:false},
+    {l:'PR/FAQ message consistency spot-check (website = sales = support = PR)',c:'Gate Check',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'Support & ops teams on standby',c:'Gate Check',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Team alignment briefing complete',c:'Gate Check',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Product available across all channels',c:'Launch Day',w:3,g:true,wb:false,mvpOnly:false},
+    {l:'Website & content published',c:'Launch Day',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Press release distributed (the document written in Phase 0)',c:'Launch Day',w:1,g:false,wb:true,mvpOnly:false},
+    {l:'Social & email campaigns activated',c:'Launch Day',w:1,g:false,wb:false,mvpOnly:false},
+    {l:'Monitoring & analytics confirmed live',c:'Launch Day',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'MVP feedback mechanisms active from Day 1',c:'Launch Day',w:2,g:false,wb:false,mvpOnly:true},
+  ]},
+  {id:'p6',name:'Post-Launch',short:'P6',color:'#534AB7',tag:'',tagLabel:'',
+   tasks:[
+    {l:'Phase 0 KRs tracked — trending toward 3–5 year targets?',c:'KPIs',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Marketing campaign effectiveness measured',c:'KPIs',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Business case assumptions validated against actuals',c:'KPIs',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'User NPS / CSAT survey deployed (replace hypothetical PR/FAQ quote with real one)',c:'Feedback',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'In-app analytics reviewed — go/no-go for full product investment',c:'Feedback',w:2,g:false,wb:false,mvpOnly:true},
+    {l:'Testimonials & case studies initiated',c:'Feedback',w:1,g:false,wb:false,mvpOnly:false},
+    {l:'Bug & issue tracking active',c:'Issues',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Product backlog updated with prioritized issues',c:'Issues',w:2,g:false,wb:false,mvpOnly:false},
+    {l:'Stakeholder post-launch update sent',c:'Alignment',w:1,g:false,wb:false,mvpOnly:false},
+    {l:'Launch retrospective: did PR/FAQ accurately predict customer response?',c:'Retro',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'Assumptions ledger reconciled — which assumed claims held up vs. which were wrong',c:'Retro',w:1,g:false,wb:true,mvpOnly:false},
+    {l:'PR/FAQ accuracy reviewed — update for next iteration',c:'Retro',w:2,g:false,wb:true,mvpOnly:false},
+    {l:'30/60/90 day reviews scheduled',c:'Retro',w:1,g:false,wb:false,mvpOnly:false},
+    {l:'Next PR/FAQ initiated (Working Backwards is continuous)',c:'Retro',w:1,g:false,wb:true,mvpOnly:false},
+  ]},
+];
+
+const OPTS=['Not started','In progress','Complete','N/A'];
+const SC={'Not started':0,'In progress':.5,'Complete':1,'N/A':1};
+let state={};let activePhase='all';let launchType='full';
+
+PHASES.forEach(ph=>ph.tasks.forEach((_,i)=>{state[ph.id+'_'+i]='Not started';}));
+
+function isVisible(t){if(launchType==='mvp') return true; return !t.mvpOnly;}
+
+function phaseScore(ph){
+  let e=0,t=0,gb=false;
+  ph.tasks.forEach((tk,i)=>{
+    if(!isVisible(tk))return;
+    const s=SC[state[ph.id+'_'+i]];
+    e+=s*tk.w;t+=tk.w;
+    if(tk.g&&s<1)gb=true;
+  });
+  return{pct:t?Math.round((e/t)*100):0,gateBlocked:gb};
+}
+
+function overall(){
+  let e=0,t=0,gb=false;
+  const ps=PHASES.map(ph=>{
+    const r=phaseScore(ph);
+    ph.tasks.forEach((tk,i)=>{
+      if(!isVisible(tk))return;
+      const s=SC[state[ph.id+'_'+i]];
+      e+=s*tk.w;t+=tk.w;
+      if(tk.g&&s<1)gb=true;
+    });
+    return r;
+  });
+  return{pct:t?Math.round((e/t)*100):0,gateBlocked:gb,phases:ps};
+}
+
+function verdict(pct,gb){
+  if(gb)return{cls:'nogo',icon:'&#9940;',title:'No-Go &mdash; gate items incomplete',sub:'One or more critical gate tasks must be resolved. Check the risk panel below.'};
+  if(pct>=90)return{cls:'go',icon:'&#128640;',title:'Go &mdash; ready to launch',sub:'All gate tasks complete. Overall readiness is '+pct+'%. Clear for launch.'};
+  if(pct>=65)return{cls:'caution',icon:'&#9888;',title:'Caution &mdash; review open items',sub:'Readiness at '+pct+'%. No gate blockers but open items may affect launch quality.'};
+  return{cls:'nogo',icon:'&#10006;',title:'No-Go &mdash; readiness too low',sub:'Only '+pct+'% complete. Complete Phase 0 Working Backwards before proceeding.'};
+}
+
+function bc(p){return p>=80?'#10B981':p>=50?'#F59E0B':'#EF4444';}
+
+function getRisks(){
+  const r=[];
+  PHASES.forEach(ph=>ph.tasks.forEach((t,i)=>{
+    if(!isVisible(t))return;
+    const s=SC[state[ph.id+'_'+i]];
+    if(t.g&&s<1)r.push({l:t.l,p:ph.name,lv:'high'});
+    else if(s===0&&t.w>=2)r.push({l:t.l,p:ph.name,lv:'med'});
+  }));
+  return r.slice(0,8);
+}
+
+function setLaunchType(type){
+  launchType=type;
+  document.getElementById('btn-full').className='toggle-btn'+(type==='full'?' active':'');
+  document.getElementById('btn-mvp').className='toggle-btn'+(type==='mvp'?' active':'');
+  render();
+}
+
+function render(){
+  const{pct,gateBlocked,phases}=overall();
+  const allTasks=PHASES.reduce((a,ph)=>a+ph.tasks.filter(t=>isVisible(t)).length,0);
+  const doneTasks=PHASES.reduce((a,ph)=>a+ph.tasks.filter((t,i)=>isVisible(t)&&SC[state[ph.id+'_'+i]]===1).length,0);
+  const allGates=PHASES.reduce((a,ph)=>a+ph.tasks.filter(t=>isVisible(t)&&t.g).length,0);
+  const doneGates=PHASES.reduce((a,ph)=>a+ph.tasks.filter((t,i)=>isVisible(t)&&t.g&&SC[state[ph.id+'_'+i]]===1).length,0);
+
+  document.getElementById('scoreGrid').innerHTML=`
+    <div class="score-card"><div class="sc-label">Overall readiness</div><div class="sc-val">${pct}%</div><div class="sc-sub">weighted score</div></div>
+    <div class="score-card"><div class="sc-label">Tasks complete</div><div class="sc-val">${doneTasks}<span style="font-size:14px;font-weight:400;color:#94A3B8"> / ${allTasks}</span></div><div class="sc-sub">${launchType==='mvp'?'MVP scope':'all phases'}</div></div>
+    <div class="score-card"><div class="sc-label">Gate items</div><div class="sc-val">${doneGates}<span style="font-size:14px;font-weight:400;color:#94A3B8"> / ${allGates}</span></div><div class="sc-sub">${gateBlocked?'<span style="color:#EF4444">blockers present</span>':'all clear'}</div></div>
+    <div class="score-card"><div class="sc-label">Phases on track</div><div class="sc-val">${phases.filter(p=>p.pct>=80).length}<span style="font-size:14px;font-weight:400;color:#94A3B8"> / ${PHASES.length}</span></div><div class="sc-sub">&ge;80% complete</div></div>`;
+
+  const v=verdict(pct,gateBlocked);
+  document.getElementById('verdict').className='verdict '+v.cls;
+  document.getElementById('verdict').innerHTML=`<span class="verdict-icon">${v.icon}</span><div><div class="verdict-title">${v.title}</div><div class="verdict-sub">${v.sub}</div></div>`;
+
+  document.getElementById('phaseNav').innerHTML=
+    `<button class="phase-btn ${activePhase==='all'?'active':''}" onclick="setPhase('all')">All phases</button>`+
+    PHASES.map(ph=>`<button class="phase-btn ${activePhase===ph.id?'active':''}" onclick="setPhase('${ph.id}')">${ph.short} ${ph.name.split(' ')[0]}</button>`).join('');
+
+  renderMain(phases);
+}
+
+function renderMain(phases){
+  let h='';
+  if(activePhase==='all'){
+    h+=`<div class="bar-chart-wrap"><div class="chart-title">Readiness by phase</div>`;
+    PHASES.forEach((ph,i)=>{
+      const p=phases[i].pct;
+      const label=ph.name.length>20?ph.name.slice(0,19)+'&hellip;':ph.name;
+      h+=`<div class="bar-row"><div class="bar-label">${label}</div><div class="bar-track"><div class="bar-fill" style="width:${p}%;background:${bc(p)}"></div></div><div class="bar-pct">${p}%</div></div>`;
+    });
+    h+=`</div>`;
+    const risks=getRisks();
+    if(risks.length){
+      h+=`<div class="risk-wrap"><div class="risk-title">&#9888; Open risks &amp; blockers</div>`;
+      risks.forEach(r=>{h+=`<div class="risk-item"><span class="rbadge ${r.lv}">${r.lv==='high'?'Gate':'Open'}</span><div class="risk-text">${r.l}<br><span class="risk-phase">${r.p}</span></div></div>`;});
+      h+=`</div>`;
+    }
+    PHASES.forEach((ph,i)=>{h+=renderPhase(ph,phases[i]);});
+  } else {
+    const ph=PHASES.find(p=>p.id===activePhase);
+    h+=renderPhase(ph,phases[PHASES.indexOf(ph)]);
+  }
+  document.getElementById('mainContent').innerHTML=h;
+}
+
+function renderPhase(ph,score){
+  const{pct,gateBlocked}=score;
+  const visibleTasks=ph.tasks.filter(t=>isVisible(t));
+  let h=`<div class="phase-panel">
+    <div class="phase-header" onclick="toggleTasks('${ph.id}')">
+      <div class="phase-header-left">
+        <div class="phase-dot" style="background:${ph.color}"></div>
+        <div class="phase-name">${ph.name}</div>
+        <span class="phase-meta">${visibleTasks.length} tasks</span>
+        ${ph.tag==='wb'?'<span class="phase-tag phase-tag-wb">'+ph.tagLabel+'</span>':''}
+        ${gateBlocked?'<span class="rbadge high" style="margin-left:4px">gate blocked</span>':''}
+      </div>
+      <div class="phase-pct" style="color:${bc(pct)}">${pct}%</div>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:${pct}%;background:${ph.color}"></div></div>
+    <div class="task-list" id="tl_${ph.id}">`;
+
+  ph.tasks.forEach((t,i)=>{
+    const key=ph.id+'_'+i;
+    const sv=SC[state[key]];
+    const stColor=sv===1?'#10B981':sv===.5?'#F59E0B':'#94A3B8';
+    const stLabel=sv===1?'&#10003; Done':sv===.5?'&#9658; Active':'&#9675; Open';
+    const vis=isVisible(t)?'':'hidden';
+    h+=`<div class="task-row ${vis}">
+      <div>
+        <div class="task-label">${t.l}</div>
+        <div class="task-cat">${t.c} &middot; weight ${t.w}
+          ${t.g?'<br><span class="gate-badge">&#9670; Gate item</span>':''}
+          ${t.wb?'<span class="wb-badge">Working Backwards</span>':''}
+          ${t.mvpOnly?'<span class="mvp-badge">MVP</span>':''}
+        </div>
+      </div>
+      <select class="status-sel" onchange="upd('${key}',this.value)">
+        ${OPTS.map(o=>`<option value="${o}" ${state[key]===o?'selected':''}>${o}</option>`).join('')}
+      </select>
+      <div class="task-st" style="color:${stColor}">${stLabel}</div>
+    </div>`;
+  });
+
+  h+=`</div></div>`;
+  return h;
+}
+
+function upd(k,v){state[k]=v;render();}
+function setPhase(id){activePhase=id;render();}
+function toggleTasks(id){const el=document.getElementById('tl_'+id);if(el)el.style.display=el.style.display==='none'?'':'none';}
+function resetAll(){PHASES.forEach(ph=>ph.tasks.forEach((_,i)=>{state[ph.id+'_'+i]='Not started';}));activePhase='all';render();}
+render();
+</script>
+</body>
+</html>

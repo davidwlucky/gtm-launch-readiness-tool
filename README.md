@@ -1,0 +1,59 @@
+# GTM Launch Readiness Tool
+
+An interactive go/no-go scorecard for product launches, based on Amazon's Working Backwards (PR/FAQ) method.
+
+**Live version:** https://cloudscale-resources.netlify.app/gtm-tool/
+
+**Background article:** [Why the Best GTM Teams Write the Press Release First](https://cloudscale-gtm-launch-blog.netlify.app/)
+
+## The problem
+
+Launch checklists usually track activity, so a high completion percentage can hide one missing item that should stop the launch, such as legal sign-off. This tool weights each task and treats the critical ones as gates. If any gate is open, the answer is No-Go, whatever the overall score.
+
+## How it works
+
+The tool covers seven phases:
+
+| Phase | Focus |
+| --- | --- |
+| 0 | Working Backwards: press release, FAQ, vision and MVP decision |
+| 1 | Pre-launch planning |
+| 2 | Systems and operations |
+| 3 | GTM execution |
+| 4 | Sales and support |
+| 5 | Launch day |
+| 6 | Post-launch review |
+
+Each task has a weight from 1 to 3 and a status. "In progress" earns half credit. "Complete" and "N/A" earn full credit.
+
+| Verdict | Rule |
+| --- | --- |
+| Go | All gates closed and a score of 90% or higher |
+| Caution | All gates closed and a score of 65% to 89% |
+| No-Go | Any gate open, or a score below 65% |
+
+A toggle switches between a full launch (80 tasks) and an MVP launch (84 tasks). Both have 19 gates.
+
+## Use it
+
+Download this repository and open `index.html` in a browser. There is nothing to install.
+
+A blank spreadsheet version, with owners, due dates and a decision log, is in [`docs/`](docs/product-launch-master-checklist.xlsx).
+
+## Known issues
+
+- The introduction says there are 14 gate items. The tool has 19.
+- The introduction says MVP launches defer tasks, but MVP mode adds four and removes none.
+- Progress is lost when the page is refreshed.
+
+## How it was built
+
+I designed the framework, phases and gates from my experience launching cloud, security and SaaS products, and built the tool with help from Claude, Anthropic's AI assistant. It is plain HTML, CSS and JavaScript in one file.
+
+## Sources
+
+The method draws on Amazon's Working Backwards process, AWS Prescriptive Guidance, and launch material from Gartner and Product School. This project is not affiliated with or endorsed by any of them.
+
+## Author
+
+David W. Lucky, [CloudScale Advisory](https://cloudscaleadvisory.com/) · [LinkedIn](https://www.linkedin.com/in/davidlucky/)
