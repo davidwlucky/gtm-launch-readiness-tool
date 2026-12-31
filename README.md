@@ -38,11 +38,9 @@ A toggle switches between a full launch (80 tasks) and an MVP launch (84 tasks).
 
 Download this repository and open `index.html` in a browser. There is nothing to install.
 
+Your progress is saved in your browser, so it survives a refresh. It isn't shared with other people or devices, and **Reset** clears it.
+
 A blank spreadsheet version, with owners, due dates and a decision log, is in [`docs/`](docs/product-launch-master-checklist.xlsx).
-
-## Known issues
-
-- Progress is lost when the page is refreshed.
 
 ## How it was built
 

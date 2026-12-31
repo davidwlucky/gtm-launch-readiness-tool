@@ -213,7 +213,7 @@ footer a{color:var(--cloud);text-decoration:none;font-size:12px}
 <section class="tool-section" id="tool">
   <div class="section-label">Interactive GTM Readiness Tool</div>
   <div class="section-title">Your launch command center</div>
-  <p class="section-sub">Mark tasks across all 7 phases. The tool scores your readiness, flags gate blockers, and gives you a clear go/no-go signal. Start at Phase 0 — before planning anything else.</p>
+  <p class="section-sub">Mark tasks across all 7 phases. The tool scores your readiness, flags gate blockers, and gives you a clear go/no-go signal. Start at Phase 0 — before planning anything else. Your progress is saved in this browser only.</p>
 
   <div class="toggle-row">
     <div>
@@ -370,6 +370,32 @@ let state={};let activePhase='all';let launchType='full';
 
 PHASES.forEach(ph=>ph.tasks.forEach((_,i)=>{state[ph.id+'_'+i]='Not started';}));
 
+// Progress is saved in this browser only. Tasks are stored by name, not position,
+// so adding or reordering tasks later doesn't move saved statuses to the wrong task.
+const STORE_KEY='gtm-launch-readiness-v1';
+
+function saveProgress(){
+  const tasks={};
+  PHASES.forEach(ph=>ph.tasks.forEach((t,i)=>{
+    const s=state[ph.id+'_'+i];
+    if(s!=='Not started')tasks[ph.id+'|'+t.l]=s;
+  }));
+  try{localStorage.setItem(STORE_KEY,JSON.stringify({launchType,tasks}));}catch(e){/* storage unavailable: the tool still works, without saving */}
+}
+
+function loadProgress(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORE_KEY));
+    if(!saved)return;
+    if(saved.launchType==='mvp')launchType='mvp';
+    const tasks=saved.tasks||{};
+    PHASES.forEach(ph=>ph.tasks.forEach((t,i)=>{
+      const s=tasks[ph.id+'|'+t.l];
+      if(OPTS.includes(s))state[ph.id+'_'+i]=s;
+    }));
+  }catch(e){/* unreadable saved data: start fresh */}
+}
+
 function isVisible(t){if(launchType==='mvp') return true; return !t.mvpOnly;}
 
 function phaseScore(ph){
@@ -420,6 +446,7 @@ function getRisks(){
 
 function setLaunchType(type){
   launchType=type;
+  saveProgress();
   document.getElementById('btn-full').className='toggle-btn'+(type==='full'?' active':'');
   document.getElementById('btn-mvp').className='toggle-btn'+(type==='mvp'?' active':'');
   render();
@@ -516,11 +543,12 @@ function renderPhase(ph,score){
   return h;
 }
 
-function upd(k,v){state[k]=v;render();}
+function upd(k,v){state[k]=v;saveProgress();render();}
 function setPhase(id){activePhase=id;render();}
 function toggleTasks(id){const el=document.getElementById('tl_'+id);if(el)el.style.display=el.style.display==='none'?'':'none';}
-function resetAll(){PHASES.forEach(ph=>ph.tasks.forEach((_,i)=>{state[ph.id+'_'+i]='Not started';}));activePhase='all';render();}
-render();
+function resetAll(){if(!confirm('Reset every task to "Not started"? This clears your saved progress.'))return;PHASES.forEach(ph=>ph.tasks.forEach((_,i)=>{state[ph.id+'_'+i]='Not started';}));activePhase='all';saveProgress();render();}
+loadProgress();
+setLaunchType(launchType);
 </script>
 </body>
 </html>
